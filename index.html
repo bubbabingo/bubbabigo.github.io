@@ -1,33 +1,55 @@
-<!DOCTYPE html>
+<!DOCTYPE HTML> <!-- Doc type is HTML 5.x -->
+
+<!-- Javascript section -->
+<script type="text/javascript">
+<!--
+function PopulateSelect()
+{
+ var x = document.getElementById("DropDown"); //Make an object of the select item on form
+ var o = x.options.length;										//get the number of option in select
+ var l = 0;																		//index tracker
+ if(o<1) //If there 0 options, run add options loop
+ {
+ 	for(i=0;i<11;i++)														//Loop from 0 to 10
+ 	{
+ 	 x.options[x.options.length] = new Option(i, i);		 //Add a item to the dropdown
+	 l=i;
+ 	 }
+ }
+ document.getElementById("txtDiagnostic").value = l + " items added to Select"; //Update Diagnostic text
+}
+function ReportOption()
+{
+ var s = document.getElementById("DropDown").value; 	//Set variable = to the selected's value
+ document.getElementById("txtDiagnostic").value = "You Picked: " + s; //Update Diagnostic text
+}
+// -->
+</script>
+
+<!-- HTML Code Section -->
 <html>
+
+<!-- Page header, appears in browser tab.  Similar to VS Form text -->
 <head>
-    <title>Backyard Pi Camera</title>
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-
-    <style>
-        body {
-            background: #202020;
-            color: white;
-            text-align: center;
-            font-family: Arial;
-        }
-
-        img {
-            width: 95%;
-            max-width: 960px;
-            height: auto;
-            border: 2px solid #777;
-        }
-
-        .section {
-            margin: 25px auto;
-        }
-    </style>
+<title>Eample JS Functions</title>
 </head>
 
-<body>
-    <h1>Hello World</h1>
+<!-- Auto-run the function at page loads -->
+<body onload="PopulateSelect()"> 
+
+<!-- Input type "Button" onclick action calls function -->
+<input id="Populate" type="button" value="Load Select" onclick="PopulateSelect()" />
+
+&nbsp <!-- SPACE  -->
+
+<!-- Text area for diagnostic messages -->
+<textarea cols="" rows="" id="txtDiagnostic" style="width:200" >Diagnostic Message Here</textarea>
+
+<!-- Double line break (\r\n equivalent) -->
+<br /><br />
+
+<!-- Dropdown menu sends the select value -->
+<select id="DropDown" onchange="ReportOption(this.options[this.selectedIndex].value)" size = "5" style = "width:200px"></select>
+
 </body>
 </html>
